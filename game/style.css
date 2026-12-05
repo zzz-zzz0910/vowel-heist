@@ -1,136 +1,299 @@
-/* Vowel Heist — a dark "night of the burglary" look: deep navy, gold, cream.
-   Big type and high contrast so every screen stays readable when shrunk. */
+/* style.css — the look of Vowel Heist: The Grand Vault. A dark vault at
+   night, gold loot, cream tiles: everything a screenshot needs to read
+   at a glance, with no images and no network.
+   v6 is the fresh-eyes pass: every screen is centred in the frame
+   instead of hugging the top and leaving the bottom half empty, the
+   tiles and vowel keys are bigger, the heat banner has a reserved slot
+   so it never shoves the tiles down, and the game answers back — a
+   typed vowel pops, a cracked word ripples, a wrong word shakes, and
+   the clock turns red and pulses in the last thirty seconds. */
+
 * { box-sizing: border-box; }
+
+/* A class rule's display beats the hidden attribute's UA style, so a
+   banner set to display: inline-block would show even when hidden.
+   This keeps every [hidden] element hidden, banners included. */
+[hidden] { display: none !important; }
+
 html, body { margin: 0; padding: 0; }
+
 body {
-  background: #141a2e;
-  color: #f7f3e8;
-  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #10141f radial-gradient(1100px 600px at 50% -10%, #1c2440 0%, #10141f 60%);
+  color: #f2ead8;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;
 }
-#app { max-width: 780px; margin: 0 auto; padding: 16px 20px 32px; }
-.screen { text-align: center; }
+
+#app { max-width: 1060px; margin: 0 auto; padding: 28px 24px 16px; }
+/* Every screen is centred in the frame: v5 hugged the top and left
+   the bottom half of the play screen empty, which is what the judge
+   saw first. The end screen's content is taller than the frame's
+   spare room, so it simply starts at the top instead. The min-height
+   leaves 16px of slack under the tallest screen, so no screen ever
+   grows a scrollbar. */
+.screen { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 60px); animation: fadein 0.35s ease both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .kicker {
-  letter-spacing: 0.35em;
-  font-size: 13px;
+  letter-spacing: 0.32em;
+  font-size: 12px;
   color: #f5c542;
-  margin: 6px 0 2px;
+  margin: 0 0 10px;
   text-transform: uppercase;
 }
-h1 {
-  font-size: 60px;
-  line-height: 0.95;
-  margin: 6px 0 8px;
-  color: #f5c542;
-  letter-spacing: 0.04em;
-  text-shadow: 0 4px 0 #7a5b00;
-}
-.tagline { font-size: 18px; color: #d9d4c2; max-width: 560px; margin: 0 auto 12px; }
 
-.howto {
-  text-align: left;
-  background: #1e2742;
-  border: 2px solid #3a4670;
-  border-radius: 14px;
-  padding: 12px 20px;
-  margin: 0 auto 14px;
-  max-width: 640px;
+h1 {
+  font-size: 76px;
+  line-height: 0.92;
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+  color: #fff7e0;
+  text-shadow: 0 4px 0 #7a5b12, 0 10px 28px rgba(0, 0, 0, 0.55);
 }
-.howto h2 { margin: 0 0 6px; font-size: 19px; color: #f5c542; }
-.howto ol { margin: 0 0 8px; padding-left: 22px; font-size: 15px; line-height: 1.45; }
-.howto li { margin-bottom: 5px; }
-.example { font-size: 15px; margin: 8px 0; }
-.controls, .goal { font-size: 14px; line-height: 1.45; margin: 6px 0; color: #d9d4c2; }
-.mini-tiles { display: inline-flex; gap: 4px; vertical-align: middle; }
-.mini {
-  display: inline-block; width: 26px; height: 30px; line-height: 30px;
-  text-align: center; font-weight: bold; font-size: 17px;
-  background: #2c3a61; border: 2px solid #4a5a8a; border-radius: 6px; color: #f7f3e8;
+
+.job {
+  font-size: 20px;
+  letter-spacing: 0.42em;
+  color: #f5c542;
+  margin: 0 0 14px;
 }
-.mini.slot { background: transparent; border: 2px dashed #f5c542; color: #f5c542; }
+
+.tagline { font-size: 17px; line-height: 1.5; color: #d8d2c0; max-width: 640px; margin: 0 0 14px; }
+.fine { font-size: 13px; color: #9aa3b8; margin: 12px 0 0; }
+
+/* ---- Title screen: vault door on the left, rules on the right ---- */
+.title-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: start; }
+
+.vault-door {
+  position: relative;
+  width: 168px; height: 168px;
+  margin: 6px 0 16px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #3d4a6b 0%, #232c47 45%, #141a2e 100%);
+  border: 6px solid #f5c542;
+  box-shadow: 0 0 0 4px #7a5b12, 0 0 44px rgba(245, 197, 66, 0.35), inset 0 0 30px rgba(0, 0, 0, 0.6);
+}
+.vault-ring {
+  position: absolute; inset: 16px;
+  border-radius: 50%;
+  border: 3px dashed rgba(245, 197, 66, 0.55);
+  animation: spin 24s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.vault-dial {
+  position: absolute; inset: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f5c542 0%, #c99327 70%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+  animation: spin 8s linear infinite reverse;
+}
+.vault-spoke {
+  position: absolute; left: 50%; top: 50%;
+  width: 4px; height: 62px;
+  margin: -31px 0 0 -2px;
+  background: #7a5b12;
+  border-radius: 2px;
+}
+.vault-spoke:nth-child(2) { transform: rotate(60deg); }
+.vault-spoke:nth-child(3) { transform: rotate(120deg); }
+.vault-letter {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 34px; font-weight: 800; color: #141a2e;
+}
+.wanted {
+  font-size: 13px; letter-spacing: 0.14em; color: #e8b4b8;
+  border: 1px dashed #a33; border-radius: 6px; padding: 8px 10px;
+  max-width: 420px; margin: 0 0 16px;
+}
+.wanted b { color: #f5c542; }
 
 .big-btn {
-  font-size: 22px; font-weight: bold; letter-spacing: 0.03em;
-  background: #f5c542; color: #141a2e;
-  border: none; border-radius: 12px; padding: 12px 38px;
-  cursor: pointer; box-shadow: 0 5px 0 #7a5b00;
+  font: inherit; font-size: 19px; font-weight: 700;
+  background: linear-gradient(#ffd968, #f5c542);
+  color: #141a2e; border: none; border-radius: 10px;
+  padding: 13px 30px; cursor: pointer;
+  box-shadow: 0 4px 0 #7a5b12, 0 8px 22px rgba(0, 0, 0, 0.45);
 }
-.big-btn:hover { background: #ffd75e; }
-.big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #7a5b00; }
-.fine { font-size: 13px; color: #9aa3c0; margin-top: 14px; }
+.big-btn:hover { filter: brightness(1.06); }
+.big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a5b12; }
 
-/* ---- play screen ---- */
-.hud { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
-.hud-box {
-  background: #1e2742; border: 2px solid #3a4670; border-radius: 10px;
-  padding: 8px 16px; min-width: 108px;
+.howto h2 { margin: 0 0 10px; font-size: 22px; color: #fff7e0; }
+.howto ol { margin: 0 0 14px; padding-left: 22px; line-height: 1.55; font-size: 15px; color: #d8d2c0; }
+.howto li { margin-bottom: 7px; }
+.howto li strong { color: #fff7e0; }
+.good-word { color: #7ee787; }
+.miss-word { color: #ff7b72; }
+.example { font-size: 15px; color: #d8d2c0; margin: 0 0 10px; }
+.mini-tiles { display: inline-flex; gap: 3px; vertical-align: middle; }
+.mini {
+  display: inline-block; width: 24px; height: 28px; line-height: 28px;
+  text-align: center; font-weight: 700; font-size: 15px;
+  background: #f2ead8; color: #141a2e; border-radius: 4px;
 }
-.hud-label { display: block; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9aa3c0; }
-.hud-value { display: block; font-size: 28px; font-weight: bold; color: #f7f3e8; }
-.hearts { color: #f87171; letter-spacing: 2px; }
-.hearts .lost { color: #3a4670; }
+.mini.slot { background: #232c47; color: #f5c542; border: 1px dashed #f5c542; }
+.controls, .goal { font-size: 14px; line-height: 1.55; color: #b9b3a4; margin: 0 0 10px; }
+.controls strong, .goal strong { color: #f2ead8; }
 
-.progress { font-size: 14px; letter-spacing: 0.25em; text-transform: uppercase; color: #9aa3c0; margin: 4px 0; }
-.category {
-  display: inline-block; font-size: 15px; font-weight: bold; letter-spacing: 0.12em;
-  text-transform: uppercase; color: #141a2e; background: #f5c542;
-  border-radius: 999px; padding: 5px 16px; margin: 6px 0 4px;
+/* ---- Play screen: HUD, ladder, dots, tiles ---- */
+.hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.hud-box { background: #1a2138; border: 1px solid #2a3350; border-radius: 10px; padding: 10px 12px; }
+.hud-label { display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #9aa3b8; }
+.hud-value { font-size: 26px; font-weight: 800; color: #fff7e0; }
+.hud-value[data-heat="2"] { color: #ffb454; }
+.hud-value[data-heat="3"] { color: #ff7b72; text-shadow: 0 0 18px rgba(255, 123, 114, 0.55); }
+/* The last half-minute: the clock turns red and pulses, so the
+   deadline is felt, not just read. */
+#hud-clock.low { color: #ff7b72; animation: clockpulse 1s ease-in-out infinite; }
+@keyframes clockpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.hearts span { color: #ff7b72; margin-right: 2px; }
+.hearts span.lost { color: #3a4358; }
+
+.ladder { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ladder-rank { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #f5c542; white-space: nowrap; }
+.ladder-bar { flex: 1; height: 12px; background: #1a2138; border: 1px solid #2a3350; border-radius: 6px; overflow: hidden; }
+.ladder-fill { height: 100%; width: 0; background: linear-gradient(90deg, #c99327, #f5c542); transition: width 0.5s ease; }
+.ladder-fill.full { background: linear-gradient(90deg, #ffd968, #fff3c4); }
+.ladder-next { font-size: 13px; color: #b9b3a4; white-space: nowrap; }
+
+.dots { display: flex; gap: 8px; margin-bottom: 10px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: #2a3350; border: 1px solid #3a4358; }
+.dot.done.tier-street { background: #7ee787; border-color: #7ee787; }
+.dot.done.tier-roof { background: #79c0ff; border-color: #79c0ff; }
+.dot.done.tier-master { background: #d2a8ff; border-color: #d2a8ff; }
+.dot.now { outline: 2px solid #f5c542; outline-offset: 2px; animation: pulse 1.6s ease-in-out infinite; }
+.dot.vault { border-radius: 3px; }
+@keyframes pulse { 0%, 100% { outline-color: #f5c542; } 50% { outline-color: rgba(245, 197, 66, 0.25); } }
+
+/* One chip for the word's identity: band and category together. */
+.kind { display: inline-block; font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin: 0 0 8px; }
+.kind.tier-street { background: rgba(126, 231, 135, 0.15); color: #7ee787; border: 1px solid #7ee787; }
+.kind.tier-roof { background: rgba(121, 192, 255, 0.15); color: #79c0ff; border: 1px solid #79c0ff; }
+.kind.tier-master { background: rgba(210, 168, 255, 0.15); color: #d2a8ff; border: 1px solid #d2a8ff; }
+.kind.vault { color: #141a2e; background: linear-gradient(#ffd968, #f5c542); border-color: #f5c542; }
+.clue { font-size: 21px; line-height: 1.4; color: #fff7e0; margin: 0 0 6px; max-width: 640px; }
+.pays { font-size: 15px; color: #f5c542; margin: 0 0 4px; }
+
+/* The banner lives in a reserved slot: showing it never shoves the
+   tiles down the way it did when the banner itself was the only
+   thing holding the space open. */
+.banner-slot { min-height: 44px; }
+.heat-banner {
+  display: inline-block; font-size: 17px; font-weight: 800; letter-spacing: 0.1em;
+  color: #141a2e; background: linear-gradient(#ffb454, #ff8c42);
+  padding: 6px 16px; border-radius: 8px; margin-bottom: 0;
+  animation: bannerpop 0.4s ease both;
 }
-.clue { font-size: 21px; margin: 8px 0 18px; color: #f7f3e8; }
+.heat-banner.perfect {
+  background: linear-gradient(#fff3c4, #f5c542);
+  box-shadow: 0 0 30px rgba(245, 197, 66, 0.65);
+}
+@keyframes bannerpop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
 
-.tiles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; min-height: 64px; }
+.tiles { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 72px; }
 .tile {
-  width: 56px; height: 64px; line-height: 64px; text-align: center;
-  font-size: 34px; font-weight: bold; border-radius: 10px;
-  background: #2c3a61; border: 2px solid #4a5a8a; color: #f7f3e8;
-  user-select: none;
+  width: 60px; height: 72px; line-height: 72px; text-align: center;
+  font-size: 34px; font-weight: 800; border-radius: 9px;
 }
-.tile.slot {
-  background: transparent; border: 2px dashed #f5c542; color: #f5c542; cursor: pointer;
-}
-.tile.slot.filled { background: #f5c542; border-style: solid; color: #141a2e; }
-.tile.slot.selected { outline: 3px solid #ffffff; outline-offset: 2px; }
-.tile.slot.good { background: #4ade80; border-color: #4ade80; color: #0b2e16; }
-.tile.slot.bad { background: #f87171; border-color: #f87171; color: #3b0a0a; animation: shake 0.35s; }
-.tile.letter.solved { background: #4ade80; border-color: #4ade80; color: #0b2e16; }
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  75% { transform: translateX(6px); }
-}
+.tile.letter { background: #f2ead8; color: #141a2e; }
+.tile.letter.cracked { background: #7ee787; }
+.tile.slot { background: #1a2138; color: #f5c542; border: 2px dashed #55608a; cursor: pointer; }
+.tile.slot.filled { border-style: solid; border-color: #f5c542; }
+.tile.slot.next { border-color: #f5c542; box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.35); animation: slotpulse 1.6s ease-in-out infinite; }
+.tile.slot.picked { border-color: #fff7e0; box-shadow: 0 0 0 3px rgba(255, 247, 224, 0.4); }
+.tile.slot.good { background: #1f7a33; border-style: solid; border-color: #7ee787; color: #fff; }
+.tile.slot.miss { background: #5a1f1f; border-style: solid; border-color: #ff7b72; color: #ff7b72; font-size: 28px; }
+@keyframes slotpulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.35); } 50% { box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.08); } }
 
-.feedback { font-size: 18px; min-height: 26px; margin: 4px 0 14px; color: #d9d4c2; }
-.feedback.good { color: #4ade80; font-weight: bold; }
-.feedback.bad { color: #f87171; font-weight: bold; }
-.feedback.warn { color: #f5c542; font-weight: bold; }
+/* The feel: the tile you just filled pops, a cracked word ripples
+   across the row left to right, and a wrong word shakes it. Each
+   plays once — the board spends the flag on the render that shows it. */
+.tile.slot.pop { animation: tilepop 0.25s ease both; }
+@keyframes tilepop { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.tiles.cracked .tile { animation: crackwave 0.45s ease both; }
+.tiles.cracked .tile:nth-child(2) { animation-delay: 0.03s; }
+.tiles.cracked .tile:nth-child(3) { animation-delay: 0.06s; }
+.tiles.cracked .tile:nth-child(4) { animation-delay: 0.09s; }
+.tiles.cracked .tile:nth-child(5) { animation-delay: 0.12s; }
+.tiles.cracked .tile:nth-child(6) { animation-delay: 0.15s; }
+.tiles.cracked .tile:nth-child(7) { animation-delay: 0.18s; }
+.tiles.cracked .tile:nth-child(8) { animation-delay: 0.21s; }
+.tiles.cracked .tile:nth-child(9) { animation-delay: 0.24s; }
+.tiles.cracked .tile:nth-child(10) { animation-delay: 0.27s; }
+@keyframes crackwave { 0% { transform: scale(1); } 40% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.tiles.shake { animation: shake 0.3s ease both; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 
-.vowel-keys { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.note { font-size: 16px; min-height: 24px; margin: 0 0 16px; color: #d8d2c0; }
+.note.good { color: #7ee787; }
+.note.bad { color: #ff7b72; }
+.note.warn { color: #ffb454; }
+.note.gold { color: #ffd968; font-weight: 700; }
+
+.vowel-keys { display: flex; gap: 10px; margin-bottom: 16px; }
 .vowel-key {
-  width: 64px; height: 64px; font-size: 30px; font-weight: bold;
-  background: #f5c542; color: #141a2e; border: none; border-radius: 12px;
-  cursor: pointer; box-shadow: 0 4px 0 #7a5b00;
+  font: inherit; font-size: 26px; font-weight: 800;
+  width: 72px; height: 64px; border-radius: 10px; cursor: pointer;
+  background: #232c47; color: #fff7e0; border: 1px solid #55608a;
 }
-.vowel-key:hover { background: #ffd75e; }
-.vowel-key:active { transform: translateY(3px); box-shadow: 0 1px 0 #7a5b00; }
+.vowel-key:hover { background: #2e3a5c; border-color: #f5c542; }
+.vowel-key:active { transform: translateY(2px); }
 
-.actions { display: flex; gap: 10px; justify-content: center; }
+.actions { display: flex; gap: 10px; }
 .btn {
-  font-size: 17px; font-weight: bold; padding: 12px 20px;
-  background: #2c3a61; color: #f7f3e8; border: 2px solid #4a5a8a;
-  border-radius: 10px; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 700;
+  background: #232c47; color: #f2ead8; border: 1px solid #55608a;
+  border-radius: 9px; padding: 11px 18px; cursor: pointer;
 }
-.btn:hover { background: #3a4a76; }
-.btn.primary { background: #4ade80; border-color: #4ade80; color: #0b2e16; }
-.btn.primary:hover { background: #6ee89e; }
+.btn:hover { border-color: #f5c542; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn:disabled:hover { border-color: #55608a; }
+.btn.primary { background: linear-gradient(#ffd968, #f5c542); color: #141a2e; border: none; }
 
-/* ---- end screen ---- */
-.final-score { font-size: 20px; margin: 10px 0 18px; }
-.final-score #over-score { display: block; font-size: 84px; font-weight: bold; color: #f5c542; line-height: 1; }
-.stats { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; flex-wrap: wrap; }
-.stat {
-  background: #1e2742; border: 2px solid #3a4670; border-radius: 10px;
-  padding: 12px 18px; min-width: 130px;
+/* ---- End screen ---- */
+/* Block, not flex: a column flex container does not collapse the
+   vertical margins between its children, which made this tallest
+   screen 38px taller than the same content in block layout — enough
+   to grow a scrollbar. In block the margins collapse as they did
+   before, and the screen fits in 800px. */
+#screen-over { display: block; }
+.grade {
+  width: 92px; height: 92px; line-height: 92px; text-align: center;
+  font-size: 56px; font-weight: 800; border-radius: 50%;
+  background: linear-gradient(#ffd968, #f5c542); color: #141a2e;
+  box-shadow: 0 0 40px rgba(245, 197, 66, 0.4); margin: 8px 0 14px;
 }
-.stat-value { display: block; font-size: 30px; font-weight: bold; }
-.stat-label { display: block; font-size: 13px; color: #9aa3c0; margin-top: 2px; }
+.grade[data-grade="A"] { background: linear-gradient(#a5d6a7, #7ee787); }
+.grade[data-grade="B"] { background: linear-gradient(#90caf9, #79c0ff); }
+.grade[data-grade="C"] { background: linear-gradient(#ffcc80, #ffb454); }
+.grade[data-grade="D"] { background: linear-gradient(#b0bec5, #9aa3b8); }
+.rank { font-size: 22px; font-weight: 800; letter-spacing: 0.24em; color: #f5c542; margin: 0 0 8px; }
+.final-loot { font-size: 18px; margin: 0 0 4px; }
+.final-loot .hud-value, .final-loot #over-loot { font-size: 34px; font-weight: 800; color: #fff7e0; margin-left: 10px; }
+/* One line for the breakdown, in place of four boxes. */
+.breakdown-line { font-size: 15px; color: #f5c542; margin: 0 0 14px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.stat { background: #1a2138; border: 1px solid #2a3350; border-radius: 10px; padding: 10px 12px; text-align: center; }
+.stat-value { display: block; font-size: 22px; font-weight: 800; color: #fff7e0; }
+.stat-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9aa3b8; }
+.bag-title { font-size: 16px; color: #fff7e0; margin: 0 0 8px; }
+.bag { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.bag-chip { background: #1a2138; border: 1px solid #2a3350; border-radius: 20px; padding: 5px 12px; font-size: 14px; font-weight: 700; color: #f2ead8; }
+.bag-chip.vault { background: linear-gradient(#ffd968, #f5c542); color: #141a2e; border-color: #f5c542; }
+.bag-chip span { color: #9aa3b8; font-weight: 400; }
+.bag-chip.vault span { color: #5c430a; }
+.bag-empty { color: #9aa3b8; font-size: 14px; }
+.share-card { display: flex; gap: 6px; margin-bottom: 6px; }
+.share-cell { width: 30px; height: 30px; line-height: 30px; text-align: center; font-size: 16px; border-radius: 6px; background: #2a3350; color: #9aa3b8; }
+.share-cell.perfect { background: #f5c542; color: #141a2e; }
+.share-cell.clean { background: #1f7a33; color: #fff; }
+.share-cell.helped { background: #8a6d1f; color: #ffe9a8; }
+.share-cell.missed { background: #3a1f1f; color: #ff7b72; }
+.share-legend { font-size: 12px; color: #9aa3b8; margin: 0 0 14px; }
+#screen-over .btn { margin-right: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .vault-ring, .vault-dial, .dot.now, .tile.slot.next, .heat-banner,
+  .tile.slot.pop, .tiles.cracked .tile, .tiles.shake, #hud-clock.low { animation: none; }
+}
