@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist — restore the stolen vowels</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5c542'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23141a2e'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title / how-to-play screen (also the cover screenshot) -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME IN ONE SITTING</p>
+    <h1>VOWEL<br>HEIST</h1>
+    <p class="tagline">The Vowel Burglar struck overnight and stole every vowel from the words. Only you can put them back.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Read the clue.</strong> Each word comes with a category and a clue — and only its consonants.</li>
+        <li><strong>Restore the vowels.</strong> Type <b>A E I O U</b> (or tap the vowel keys) to fill the empty slots, left to right. Click a slot to fill that one first.</li>
+        <li><strong>Press Enter to check.</strong> A right word scores 100 points, plus 25 for every word in your streak. A wrong word costs one of your 3 strikes.</li>
+      </ol>
+      <p class="example">Example: <span class="mini-tiles"><span class="mini">C</span><span class="mini slot">_</span><span class="mini">M</span><span class="mini">P</span><span class="mini slot">_</span><span class="mini">T</span><span class="mini slot">_</span><span class="mini">R</span></span> + clue “It runs programs” &rarr; <strong>COMPUTER</strong></p>
+      <p class="controls"><strong>Controls:</strong> A E I O U type a vowel &middot; Backspace clears &middot; Enter checks / next word &middot; H reveals one vowel (&minus;25 pts, 2 per word)</p>
+      <p class="goal"><strong>The twist:</strong> you never see the vowels — you rebuild each word from its consonant skeleton and a clue alone. Restore 10 words before the 2-minute timer runs out.</p>
+    </div>
+
+    <button id="btn-start" class="big-btn">Start the heist</button>
+    <p class="fine">10 words &middot; 3 strikes &middot; 2 minutes &middot; no network, no account</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">Streak</span><span id="hud-streak" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">Strikes</span><span id="hud-hearts" class="hud-value hearts">♥♥♥</span></div>
+      <div class="hud-box"><span class="hud-label">Time</span><span id="hud-timer" class="hud-value">02:00</span></div>
+    </div>
+
+    <p id="word-progress" class="progress">Word 1 of 10</p>
+    <p id="word-category" class="category">Category</p>
+    <p id="word-clue" class="clue">Clue goes here.</p>
+    <div id="word-tiles" class="tiles" role="group" aria-label="Word tiles"></div>
+    <p id="feedback" class="feedback" role="status">Restore the vowels!</p>
+
+    <div id="vowel-keys" class="vowel-keys" role="group" aria-label="Vowel keys">
+      <button class="vowel-key" data-vowel="A">A</button>
+      <button class="vowel-key" data-vowel="E">E</button>
+      <button class="vowel-key" data-vowel="I">I</button>
+      <button class="vowel-key" data-vowel="O">O</button>
+      <button class="vowel-key" data-vowel="U">U</button>
+    </div>
+
+    <div class="actions">
+      <button id="btn-hint" class="btn">Hint (−25)</button>
+      <button id="btn-clear" class="btn">Clear</button>
+      <button id="btn-check" class="btn primary">Check word ⏎</button>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-over" class="screen" hidden>
+    <p class="kicker">THE HEIST IS OVER</p>
+    <h1 id="over-title">CASE CLOSED!</h1>
+    <p id="over-line" class="tagline">You restored every word before time ran out.</p>
+    <p class="final-score"><span class="hud-label">Final score</span><span id="over-score">0</span></p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="over-words">0/10</span><span class="stat-label">words restored</span></div>
+      <div class="stat"><span class="stat-value" id="over-streak">0</span><span class="stat-label">best streak</span></div>
+      <div class="stat"><span class="stat-value" id="over-accuracy">0%</span><span class="stat-label">accuracy</span></div>
+      <div class="stat"><span class="stat-value" id="over-hints">0</span><span class="stat-label">hints used</span></div>
+    </div>
+    <button id="btn-again" class="big-btn">Play again</button>
+    <p class="fine">Tip: a wrong word costs a strike but keeps the vowels you got right.</p>
+  </section>
+
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
