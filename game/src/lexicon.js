@@ -2,11 +2,11 @@
 // categories, 20 per category. Each entry is the word, its category,
 // and a clue written so a person can rebuild the word from its
 // consonants alone. Every word has at least two vowels, so there is
-// always a real puzzle to solve. v6 fixed the last two ambiguous
-// skeletons: SOLAR and ROBOT are gone, because SLR also spells SAILOR
-// and RBT also spells ORBIT — a player should never lose a strike to
-// a skeleton that two words share. ECLIPSE and ANDROID take their
-// places, each with a skeleton no other word in the list uses.
+// always a real puzzle to solve, and 240 words in 12 categories of 20
+// means no two jobs deal alike. Every consonant skeleton is unique
+// in the list — a player never loses a strike to a skeleton that two
+// words share (SOLAR and ROBOT are out for that reason; ECLIPSE and
+// ANDROID took their places).
 export const WORDS = [
   // Animals
   { word: 'TIGER', category: 'Animals', clue: 'A striped big cat that hunts alone' },

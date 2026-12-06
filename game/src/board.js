@@ -5,14 +5,16 @@
 // with the next rank named, the word dots coloured by tier, the clue,
 // what the word pays, and the tiles with their verdict colours.
 //
-// v6 answers the fresh-eyes playtest: the hint button now says how
-// many hints are left instead of hiding the two-per-word limit until
-// it is spent; the clock turns red and pulses under thirty seconds;
-// the tile you just filled pops, a cracked word ripples across the
-// row, and a wrong word shakes it — the feedback is visible in the
-// frame, not only in the note line.
+// v7 answers the first-time player: the first word is a warm-up, and
+// its chip says so — WARM-UP, in green, where the vault chip would
+// be gold — so nobody mistakes the free word for a vault word, and
+// the hint button still names its price and how many hints are left.
+// The clock turns red and pulses under thirty seconds; the tile you
+// just filled pops, a cracked word ripples across the row, and a
+// wrong word shakes it — the feedback is visible in the frame, not
+// only in the note line.
 import {
-  tilesOf, formatClock, pointsFor, bandOf, isVaultWord, heatOf,
+  tilesOf, formatClock, pointsFor, bandOf, isVaultWord, isWarmup, heatOf,
   WORDS_PER_JOB, START_STRIKES, HINT_PRICE, HINTS_PER_WORD,
 } from './heist.js';
 import { rankOf, nextRank, ladderPct } from './ranks.js';
@@ -85,17 +87,25 @@ function renderPlay(state) {
     if (i < state.at) dot.classList.add('done');
     if (i === state.at) dot.classList.add('now');
     if (isVaultWord(i)) dot.classList.add('vault');
+    // The warm-up word's dot is a ring, not a disc — the free word
+    // reads as different from the eleven that cost strikes.
+    if (isWarmup(i)) dot.classList.add('warmup');
     dotsEl.appendChild(dot);
   }
 
   // One chip for the word's identity: band and category together,
-  // gold when it is a vault word.
+  // gold when it is a vault word, green WARM-UP on the first word.
   const kindEl = $('word-kind');
-  kindEl.textContent = isVaultWord(state.at)
-    ? `VAULT · ${bandOf(state.at)} · ${word.category}`
-    : `${bandOf(state.at)} · ${word.category}`;
-  kindEl.className = `kind ${tierClass(state.at)}`;
-  kindEl.classList.toggle('vault', isVaultWord(state.at));
+  if (isWarmup(state.at)) {
+    kindEl.textContent = `WARM-UP · ${bandOf(state.at)} · ${word.category}`;
+    kindEl.className = 'kind warmup';
+  } else if (isVaultWord(state.at)) {
+    kindEl.textContent = `VAULT · ${bandOf(state.at)} · ${word.category}`;
+    kindEl.className = 'kind vault';
+  } else {
+    kindEl.textContent = `${bandOf(state.at)} · ${word.category}`;
+    kindEl.className = `kind ${tierClass(state.at)}`;
+  }
   $('word-clue').textContent = word.clue;
   $('word-pays').textContent = state.cracked
     ? 'Cracked!'

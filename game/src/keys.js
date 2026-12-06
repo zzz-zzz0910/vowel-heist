@@ -45,6 +45,11 @@ export function wireInput(state) {
     } else if (key === 'H') {
       spendHint(state);
       render(state);
+    } else if (key === 'C') {
+      // C clears the word too — a keyboard player should not have to
+      // reach for the mouse to start a word over.
+      clearWord(state);
+      render(state);
     }
   });
 

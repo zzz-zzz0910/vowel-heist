@@ -41,6 +41,8 @@ export function ladderPct(loot) {
 }
 
 // The final grade: S for a perfect job, down to D for a short one.
+// The warm-up word counts like any other for the grade — it is free
+// to get wrong, not free to skip.
 export function gradeOf(restored, total) {
   if (restored >= total) return 'S';
   if (restored >= 10) return 'A';

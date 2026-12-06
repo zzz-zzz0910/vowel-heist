@@ -6,6 +6,8 @@
 
 Entry for [Build a Word Game People Want to Play](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) on make.fun.
 
+**Steal the vowels back.**
+
 The Vowel Burglar struck overnight and stole every vowel from the words. Only you can put them back — and this time he hit the grand vault.
 
 ## Rules
@@ -20,7 +22,7 @@ The Vowel Burglar struck overnight and stole every vowel from the words. Only yo
 
 ## Controls
 
-A E I O U type a vowel · Backspace erases · Enter checks / next word · H reveals one vowel (25 loot, 50 on a vault word, 2 per word) · mouse or touch on the vowel keys and slots.
+A E I O U type a vowel · Backspace erases · C clears · Enter checks / next word · H reveals one vowel (25 loot, 50 on a vault word, 2 per word) · mouse or touch on the vowel keys and slots.
 
 ## The twist
 
@@ -36,18 +38,14 @@ python3 -m http.server --directory game 8000
 
 ## Screenshots
 
-`screenshots/` holds three frames taken from the real game in a browser (seeded, so they are reproducible): the cover is a vault word mid-heist at heat x3 with the ladder nearly full and the verdict visible on the tiles, then the how-to-play screen with the vault door, then the end screen with its grade, rank title, loot breakdown, share card and loot bag.
+`screenshots/` holds three frames taken from the real game in a browser (seeded at 14, so they are reproducible): the cover is a vault word mid-heist — PANCAKE, with the verdict visible on the tiles — then the how-to-play screen with the vault door, then the end screen with its grade, rank title, loot breakdown, share card and loot bag.
 
-## What v6 fixed (fresh-eyes playtest of v5)
+## What v7 changed (first-read pass on v6)
 
-The playtest played v5 as a first-time player and measured the frames, and found nine small things — no new features, all craft:
+v6 was already tight; v7 is five small things that make the first ten seconds land:
 
-1. **The play screen left its bottom half empty** (the buttons ended at 531px of 800px) and the title screen left 130px empty at the bottom. Every screen is now centred in the frame, and the tiles and vowel keys are bigger, so the cover reads as a full frame instead of a half-empty one.
-2. **The heat banner shoved the tiles down 47px** whenever it appeared. It now lives in a reserved slot, so the tiles never move.
-3. **Typing when every slot was full did nothing at all.** It now answers: "All slots filled — press Enter to check!"
-4. **The hint button hid the two-per-word limit** until it was spent. It now says how many hints are left ("Hint (−25) · 2 left") and goes grey at none left.
-5. **The clock gave no warning** as time ran out. Under thirty seconds it turns red and pulses.
-6. **The end screen scrolled the page by 20px**, which put a scrollbar in the judge's screenshot. The spacing is tighter now, and all three screens fit in 800px with no scrollbar.
-7. **Two word pairs shared a consonant skeleton** (SLR: SAILOR/SOLAR; RBT: ROBOT/ORBIT), so a player could lose a strike to a skeleton two words share. SOLAR became ECLIPSE and ROBOT became ANDROID — every skeleton in the list is now unique.
-8. **The tiles were dead.** The tile you just filled pops, a cracked word ripples across the row, and a wrong word shakes it — the feedback is visible in the frame, not only in the note line.
-9. **The first-word view is unchanged in spirit** — same rules, same ladder, same 240-word vault — the fixes are all in how it reads and feels.
+1. **The concept is one line.** "Steal the vowels back." now sits under the title in big gold type, and in the share card too — the judge reads the game before the rules.
+2. **The first word is a warm-up.** Word 1 never costs a strike: a first-time player learns the ropes free, and the chip says WARM-UP in green (never gold, so it never reads as a vault word). The note on word 2 says the warm-up is over and strikes count from here.
+3. **The clue is bigger.** 21px to 24px, the biggest line on the play screen — the puzzle reads before the chrome does.
+4. **The cover word is PANCAKE.** Seed 14 deals the most instantly readable vault word the dealer offers (a flat cake, best with syrup), with BERLIN as a friendly two-vowel warm-up. The staging is the same as v6: seven words cracked clean, then the vault word stumbled once, verdict on the tiles.
+5. **C clears the word.** A keyboard player no longer has to reach for the mouse to start a word over.

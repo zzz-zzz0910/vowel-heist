@@ -5,11 +5,10 @@
 // clean crack, amber for a crack that needed help, dark for a word
 // that got away.
 //
-// v6 trimmed the vertical spacing a little more: the fresh-eyes
-// playtest found the end screen still scrolled the page by twenty
-// pixels, which put a scrollbar in the judge's screenshot. The
-// content is the same — it just sits tighter, so the whole screen
-// fits in 800 pixels with room to spare.
+// v7 keeps the tight spacing that fits the whole screen in 800
+// pixels with no scrollbar: the grade, the rank, one breakdown line,
+// the share card, the loot bag and the four stats, all above the
+// fold.
 import { accuracy, WORDS_PER_JOB } from './heist.js';
 import { gradeOf, rankOf } from './ranks.js';
 
@@ -39,6 +38,8 @@ export function renderOver(state) {
     title.textContent = 'TIME RAN OUT!';
     line.textContent = 'The Burglar slipped away as the clock hit zero.';
   } else {
+    // Strikes only ever run out after the warm-up word: word one is
+    // free, so three wrong words here means three real ones.
     title.textContent = 'OUT OF STRIKES!';
     line.textContent = 'Three wrong words — the Burglar got away this time.';
   }

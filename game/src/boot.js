@@ -1,6 +1,8 @@
 // boot.js — starts Vowel Heist: The Grand Vault. With ?shot=play|howto|end
 // it stages one screenshot scene and holds it still; otherwise it opens
-// on the title screen and the clock runs once the job starts.
+// on the title screen and the clock runs once the job starts. v7's
+// frames are taken at seed 14 (?shot=play&seed=14 and friends): the
+// cover word is PANCAKE, the first word BERLIN.
 import { WORDS } from './lexicon.js';
 import { mulberry32 } from './dealer.js';
 import { createJob, tickDown, formatClock } from './heist.js';

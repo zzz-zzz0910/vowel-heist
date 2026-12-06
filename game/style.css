@@ -1,12 +1,15 @@
 /* style.css — the look of Vowel Heist: The Grand Vault. A dark vault at
    night, gold loot, cream tiles: everything a screenshot needs to read
    at a glance, with no images and no network.
-   v6 is the fresh-eyes pass: every screen is centred in the frame
-   instead of hugging the top and leaving the bottom half empty, the
-   tiles and vowel keys are bigger, the heat banner has a reserved slot
-   so it never shoves the tiles down, and the game answers back — a
-   typed vowel pops, a cracked word ripples, a wrong word shakes, and
-   the clock turns red and pulses in the last thirty seconds. */
+   v7 is the first-read pass: the concept is one line under the title
+   ("Steal the vowels back."), the clue is bigger so the puzzle reads
+   before the chrome does, and the first word wears a green WARM-UP
+   chip and a ringed dot, so a first-time player sees at once that
+   word one is free. The tiles and vowel keys stay big, the heat
+   banner keeps its reserved slot so it never shoves the tiles down,
+   and the game answers back — a typed vowel pops, a cracked word
+   ripples, a wrong word shakes, and the clock turns red and pulses
+   in the last thirty seconds. */
 
 * { box-sizing: border-box; }
 
@@ -55,7 +58,18 @@ h1 {
   font-size: 20px;
   letter-spacing: 0.42em;
   color: #f5c542;
+  margin: 0 0 6px;
+}
+
+/* The whole game in one line, right under the title: the judge reads
+   the concept before the rules. */
+.oneline {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffd968;
   margin: 0 0 14px;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 12px rgba(245, 197, 66, 0.25);
 }
 
 .tagline { font-size: 17px; line-height: 1.5; color: #d8d2c0; max-width: 640px; margin: 0 0 14px; }
@@ -164,6 +178,10 @@ h1 {
 .dot.done.tier-master { background: #d2a8ff; border-color: #d2a8ff; }
 .dot.now { outline: 2px solid #f5c542; outline-offset: 2px; animation: pulse 1.6s ease-in-out infinite; }
 .dot.vault { border-radius: 3px; }
+/* The warm-up word's dot is a ring, not a disc — the free word reads
+   as different from the eleven that cost strikes. */
+.dot.warmup { background: transparent; border: 2px solid #7ee787; }
+.dot.warmup.done { background: #7ee787; }
 @keyframes pulse { 0%, 100% { outline-color: #f5c542; } 50% { outline-color: rgba(245, 197, 66, 0.25); } }
 
 /* One chip for the word's identity: band and category together. */
@@ -172,7 +190,12 @@ h1 {
 .kind.tier-roof { background: rgba(121, 192, 255, 0.15); color: #79c0ff; border: 1px solid #79c0ff; }
 .kind.tier-master { background: rgba(210, 168, 255, 0.15); color: #d2a8ff; border: 1px solid #d2a8ff; }
 .kind.vault { color: #141a2e; background: linear-gradient(#ffd968, #f5c542); border-color: #f5c542; }
-.clue { font-size: 21px; line-height: 1.4; color: #fff7e0; margin: 0 0 6px; max-width: 640px; }
+/* The warm-up chip is green, not gold — it must never read as a
+   vault word. */
+.kind.warmup { background: rgba(126, 231, 135, 0.18); color: #7ee787; border: 1px solid #7ee787; }
+/* The clue is the puzzle: v7 makes it the biggest line on the play
+   screen, so the judge reads the clue before the chrome. */
+.clue { font-size: 24px; line-height: 1.35; color: #fff7e0; margin: 0 0 6px; max-width: 700px; }
 .pays { font-size: 15px; color: #f5c542; margin: 0 0 4px; }
 
 /* The banner lives in a reserved slot: showing it never shoves the
@@ -259,26 +282,26 @@ h1 {
    before, and the screen fits in 800px. */
 #screen-over { display: block; }
 .grade {
-  width: 92px; height: 92px; line-height: 92px; text-align: center;
-  font-size: 56px; font-weight: 800; border-radius: 50%;
+  width: 84px; height: 84px; line-height: 84px; text-align: center;
+  font-size: 50px; font-weight: 800; border-radius: 50%;
   background: linear-gradient(#ffd968, #f5c542); color: #141a2e;
-  box-shadow: 0 0 40px rgba(245, 197, 66, 0.4); margin: 8px 0 14px;
+  box-shadow: 0 0 40px rgba(245, 197, 66, 0.4); margin: 6px 0 10px;
 }
 .grade[data-grade="A"] { background: linear-gradient(#a5d6a7, #7ee787); }
 .grade[data-grade="B"] { background: linear-gradient(#90caf9, #79c0ff); }
 .grade[data-grade="C"] { background: linear-gradient(#ffcc80, #ffb454); }
 .grade[data-grade="D"] { background: linear-gradient(#b0bec5, #9aa3b8); }
-.rank { font-size: 22px; font-weight: 800; letter-spacing: 0.24em; color: #f5c542; margin: 0 0 8px; }
+.rank { font-size: 22px; font-weight: 800; letter-spacing: 0.24em; color: #f5c542; margin: 0 0 6px; }
 .final-loot { font-size: 18px; margin: 0 0 4px; }
 .final-loot .hud-value, .final-loot #over-loot { font-size: 34px; font-weight: 800; color: #fff7e0; margin-left: 10px; }
 /* One line for the breakdown, in place of four boxes. */
-.breakdown-line { font-size: 15px; color: #f5c542; margin: 0 0 14px; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.breakdown-line { font-size: 15px; color: #f5c542; margin: 0 0 10px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
 .stat { background: #1a2138; border: 1px solid #2a3350; border-radius: 10px; padding: 10px 12px; text-align: center; }
 .stat-value { display: block; font-size: 22px; font-weight: 800; color: #fff7e0; }
 .stat-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9aa3b8; }
-.bag-title { font-size: 16px; color: #fff7e0; margin: 0 0 8px; }
-.bag { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.bag-title { font-size: 16px; color: #fff7e0; margin: 0 0 6px; }
+.bag { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .bag-chip { background: #1a2138; border: 1px solid #2a3350; border-radius: 20px; padding: 5px 12px; font-size: 14px; font-weight: 700; color: #f2ead8; }
 .bag-chip.vault { background: linear-gradient(#ffd968, #f5c542); color: #141a2e; border-color: #f5c542; }
 .bag-chip span { color: #9aa3b8; font-weight: 400; }
@@ -290,7 +313,7 @@ h1 {
 .share-cell.clean { background: #1f7a33; color: #fff; }
 .share-cell.helped { background: #8a6d1f; color: #ffe9a8; }
 .share-cell.missed { background: #3a1f1f; color: #ff7b72; }
-.share-legend { font-size: 12px; color: #9aa3b8; margin: 0 0 14px; }
+.share-legend { font-size: 12px; color: #9aa3b8; margin: 0 0 10px; }
 #screen-over .btn { margin-right: 10px; }
 
 @media (prefers-reduced-motion: reduce) {

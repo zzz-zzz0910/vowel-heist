@@ -46,9 +46,10 @@ export function vowelCount(word) {
 // Deal one job: four words from each vowel-count pool, each pool
 // shuffled and then ordered by length so the shortest word of the band
 // comes first. A stable tie-break keeps the deal deterministic per
-// seed. The hand always ramps — two-vowel Street words, three-vowel
-// Rooftop words, four-plus-vowel Mastermind words — and the last word
-// of each band is a vault word.
+// seed, which is what makes the screenshots reproducible. The hand
+// always ramps — two-vowel Street words, three-vowel Rooftop words,
+// four-plus-vowel Mastermind words — and the last word of each band
+// is a vault word.
 export function dealHand(wordList, count, roll) {
   const perBand = Math.floor(count / 3);
   const pools = { two: [], three: [], four: [] };

@@ -1,6 +1,11 @@
 // stills.js — stages the screenshot scenes by playing the real rules
 // forward with a seeded dealer, so each frame is a state a real game
 // reaches, and the same seed always gives the same frame.
+//
+// v7 takes its frames at seed 14: the cover word is PANCAKE — a flat
+// cake, best with syrup — the most instantly readable word the dealer
+// offers, and the first word is BERLIN, a friendly two-vowel
+// warm-up.
 import {
   beginJob, placeVowel, judgeWord, advance, vowelsOf, currentWord, VOWELS,
 } from './heist.js';
@@ -31,8 +36,10 @@ function stumbleOnce(state) {
 // The cover: seven words cracked clean (one of them a perfect heist),
 // the ladder at 2,150 of 4,200 with MASTER BURGLAR 650 away, then the
 // eighth word — a vault word — stumbled once: one strike gone, one
-// slot locked green, the misses marked red, two true vowels typed
-// back in.
+// slot locked green, the misses marked red, one true vowel typed
+// back in. At seed 14 that eighth word is PANCAKE, and the verdict
+// reads on its three slots: one green A, one A fixed, one still
+// missed.
 function stagePlay(state) {
   beginJob(state);
   for (let i = 0; i < 7; i += 1) {

@@ -1,10 +1,11 @@
 // main.ts — hands Vowel Heist: The Grand Vault in (Node 22, standard
-// library only). The game is this directory's game/ folder: plain
-// static files a desktop browser loads offline — game/index.html and
-// its ES modules, no library and no network request. The program
-// copies game/ and screenshots/ from beside this file to /output and
-// writes /output/dossier.json, the summary the judge reads, with the
-// vendored make.fun library.
+// library only). v7 is the first-read pass: one-line concept, a free
+// warm-up word, a bigger clue. The game is this directory's game/
+// folder: plain static files a desktop browser loads offline —
+// game/index.html and its ES modules, no library and no network
+// request. The program copies game/ and screenshots/ from beside this
+// file to /output and writes /output/dossier.json, the summary the
+// judge reads, with the vendored make.fun library.
 //
 // Serve it locally with any static server, then open the page:
 //   python3 -m http.server --directory game 8000

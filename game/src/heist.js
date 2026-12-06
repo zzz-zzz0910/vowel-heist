@@ -24,10 +24,10 @@
 // missed are marked red — the verdict stays visible, so the feedback
 // reads in a still frame as well as in motion.
 //
-// v6 adds the feel the fresh-eyes playtest found missing: the tile
-// you just filled pops, a cracked word ripples, a wrong word shakes
-// the row — and typing when every slot is already full finally
-// answers back instead of staying silent.
+// v7 adds the warm-up: the first word never costs a strike. A
+// first-time player learns the ropes on word one — a wrong guess
+// there shows the verdict (green locks, red misses) and costs
+// nothing, so nobody loses the job before they understand it.
 import { dealHand, sample } from './dealer.js';
 import { LEGEND_AT, LEGEND_BONUS, gradeOf, rankOf } from './ranks.js';
 
@@ -90,6 +90,12 @@ export function bandOf(i) {
 // A vault word is the last word of each band: 4, 8 and 12.
 export function isVaultWord(i) {
   return (i + 1) % VAULT_EVERY === 0;
+}
+
+// The first word is a warm-up: a wrong guess there never costs a
+// strike, so a first-time player learns the ropes for free.
+export function isWarmup(i) {
+  return i === 0;
 }
 
 export function createJob(wordList, roll) {
@@ -157,7 +163,7 @@ export function beginJob(state) {
   state.breakdown = { words: 0, clean: 0, perfect: 0, legend: 0 };
   state.shareText = '';
   layWord(state);
-  state.note = 'Restore the vowels! Type A E I O U.';
+  state.note = 'Warm-up word — a wrong guess costs nothing. Type A E I O U.';
   state.noteKind = 'info';
 }
 
@@ -249,10 +255,10 @@ export function eraseSlot(state) {
 // Judge the filled vowels against the word. Right: points with the
 // heat multiplier (doubled on a vault word) plus a clean-getaway bonus
 // — or a perfect-heist bonus on a clean vault word — and the word
-// waits cracked until the player moves on. Wrong: one strike, the
-// streak and the heat cool off, the right vowels lock green and stay,
-// and only the wrong slots clear, marked red so the verdict stays
-// visible.
+// waits cracked until the player moves on. Wrong: one strike (except
+// on the warm-up word, where it costs nothing), the streak and the
+// heat cool off, the right vowels lock green and stay, and only the
+// wrong slots clear, marked red so the verdict stays visible.
 export function judgeWord(state) {
   if (state.phase !== 'play' || state.cracked) return;
   const word = currentWord(state).word;
@@ -308,7 +314,8 @@ export function judgeWord(state) {
     state.note = parts.join(' · ');
     state.noteKind = perfect ? 'gold' : 'good';
   } else {
-    state.strikes -= 1;
+    const warmup = isWarmup(state.at);
+    if (!warmup) state.strikes -= 1;
     state.run = 0;
     state.tally.wrong += 1;
     state.wordClean = false;
@@ -321,7 +328,9 @@ export function judgeWord(state) {
         state.filled[i] = '';
       }
     }
-    state.note = `${nCorrect} of ${answers.length} vowels right — green ones locked, red ones missed. ${state.strikes} ${state.strikes === 1 ? 'strike' : 'strikes'} left.`;
+    state.note = warmup
+      ? `${nCorrect} of ${answers.length} vowels right — warm-up, no strike lost. Green ones locked, red ones missed — try again.`
+      : `${nCorrect} of ${answers.length} vowels right — green ones locked, red ones missed. ${state.strikes} ${state.strikes === 1 ? 'strike' : 'strikes'} left.`;
     state.noteKind = 'bad';
     if (state.strikes <= 0) finish(state, 'strikes');
   }
@@ -338,7 +347,9 @@ export function advance(state) {
   layWord(state);
   state.note = isVaultWord(state.at)
     ? 'Vault word! Double points — and hints cost double.'
-    : 'Restore the vowels! Type A E I O U.';
+    : state.at === 1
+      ? 'Warm-up over — from here a wrong word costs a strike. Restore the vowels!'
+      : 'Restore the vowels! Type A E I O U.';
   state.noteKind = 'info';
 }
 
@@ -399,6 +410,7 @@ function buildShareText(state) {
   const grouped = [rows.slice(0, 4).join(''), rows.slice(4, 8).join(''), rows.slice(8, 12).join('')].join(' ');
   return [
     'VOWEL HEIST — THE GRAND VAULT',
+    'Steal the vowels back.',
     `Grade ${grade} · ${rank} · ${state.loot} loot`,
     grouped,
     `${state.tally.restored}/12 words · best streak ${state.bestRun} · ${state.tally.perfect} perfect heist${state.tally.perfect === 1 ? '' : 's'}`,
